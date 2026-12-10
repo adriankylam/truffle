@@ -1,6 +1,6 @@
 // Smoke test: serve dist/ under its real headers, open it in Chrome and check
-// that CyberChef loads and bakes under our CSP, that the shared bar, theme
-// and switcher are there, and that the theme toggle drives CyberChef.
+// that CyberChef loads and bakes under our CSP, that the app icon and name,
+// switcher (with theme and shortcuts buttons) are there, and that the theme toggle drives CyberChef.
 //
 //   CHROME=$(which google-chrome) node .github/smoke.mjs   (CI)
 //   node .github/smoke.mjs                                  (with playwright installed)
@@ -49,12 +49,19 @@ try {
   check(await output(page) === sha, "SHA2 bakes (Crypto module loads in the worker)");
 
   // 2. The shared look is there.
-  check(await page.locator(".mini-bar").isVisible(), "site bar visible");
+  check(await page.locator(".mini-bar").count() === 0, "no site bar");
   check(await page.locator(".mini-apps--corner summary").isVisible(), "app switcher visible");
-  check((await page.locator(".mini-app").innerText()) === "Truffle", "bar says Truffle");
-  check(/CyberChef/.test(await page.locator(".truffle-credit").innerText()), "CyberChef credit in the bar");
-  const top = await page.evaluate(() => document.getElementById("content-wrapper").getBoundingClientRect().top);
-  check(top === 40, `CyberChef starts under the bar (top ${top}px)`);
+  check(await page.locator("#banner .mini-brand .mini-brand-icon").isVisible(), "app icon in CyberChef's banner");
+  check((await page.locator("#banner .mini-brand-name").innerText()) === "Truffle", "app name Truffle beside it");
+  check(/CyberChef/.test(await page.locator("#banner .mini-brand").getAttribute("title")) && /CyberChef .* GCHQ/.test(await page.evaluate(() => document.getElementById("mini-help").textContent)), "CyberChef credit (brand title and shortcuts dialog)");
+  const layout = await page.evaluate(() => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    const sw = r(".mini-apps summary"), banner = r("#banner"), ws = r("#workspace-wrapper");
+    const links = [...document.querySelectorAll("#banner > .col:last-child a")].every((a) => a.getBoundingClientRect().right <= sw.left);
+    return { swInBanner: sw.bottom <= banner.bottom + 1, below: ws.top >= banner.bottom, links };
+  });
+  check(layout.swInBanner && layout.below && layout.links, `switcher sits in the banner, clear of its links (${JSON.stringify(layout)})`);
+  check(await page.locator(".mini-apps-tools [data-mini-theme]").count() === 1 && await page.locator(".mini-apps-tools [data-mini-help]").count() === 1, "theme and shortcuts buttons in the switcher");
   const sheet = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mini-accent").trim() !== "");
   check(sheet, "live shared stylesheet loaded");
 
@@ -92,16 +99,14 @@ try {
   check(other.length === 0, `no console errors${other.length ? ": " + other.join(" | ") : ""}`);
   await page.close();
 
-  // 4. ?solo hides the bar and switcher; CyberChef fills the window.
+  // 4. ?solo hides the icon and name and the switcher.
   const solo = await open(BASE + "?solo");
-  check(!(await solo.page.locator(".mini-bar").isVisible()), "?solo hides the bar");
+  check(!(await solo.page.locator(".mini-brand").isVisible()), "?solo hides the icon and name");
   check(!(await solo.page.locator(".mini-apps").isVisible()), "?solo hides the switcher");
-  check(await solo.page.evaluate(() => document.getElementById("content-wrapper").getBoundingClientRect().top) === 0, "?solo: CyberChef at the top");
   await solo.page.close();
 
-  // 5. Narrow window: no bar, switcher clear of CyberChef's banner links.
+  // 5. Narrow window: switcher clear of CyberChef's banner links.
   const narrow = await open(BASE, { viewport: { width: 600, height: 800 } });
-  check(!(await narrow.page.locator(".mini-bar").isVisible()), "narrow: bar hidden");
   const clear = await narrow.page.evaluate(() => {
     const s = document.querySelector(".mini-apps summary").getBoundingClientRect();
     return [...document.querySelectorAll("#banner a")].filter((a) => a.offsetParent).every((a) => a.getBoundingClientRect().right <= s.left + 1);
