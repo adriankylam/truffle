@@ -20,6 +20,10 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
 
 async function open(url, opts = {}) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...opts });
+  // adrianlam.com only lets *.adrianlam.com frame the switcher list (and may
+  // turn away CI runners), so stand in for it here. Our CSP still decides
+  // whether the iframe may load at all.
+  await page.route("https://adrianlam.com/apps/**", (r) => r.fulfill({ contentType: "text/html", body: '<!doctype html><a href="https://kibble.adrianlam.com/">Kibble</a>' }));
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -54,13 +58,11 @@ try {
   const sheet = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mini-accent").trim() !== "");
   check(sheet, "live shared stylesheet loaded");
 
-  // The switcher's app list is an iframe from adrianlam.com. Our CSP must let
-  // it load (frame-src). adrianlam.com itself only allows being framed by
-  // https://*.adrianlam.com, so from 127.0.0.1 its own frame-ancestors refusal
-  // is expected; on truffle.adrianlam.com the list shows.
+  // The switcher's app list is an iframe from adrianlam.com (stood in for
+  // above); our CSP must let it load.
   await page.locator(".mini-apps--corner summary").click();
-  await page.waitForSelector(".mini-apps-menu iframe", { state: "visible" });
-  await page.waitForTimeout(3000);
+  const frame = await (await page.waitForSelector(".mini-apps-menu iframe", { state: "visible" })).contentFrame();
+  check(await frame.waitForSelector("a", { timeout: 10000 }).then(() => true, () => false), "app switcher list loads in its iframe");
   const fs = errors.filter((e) => /directive: "frame-src/.test(e) && !/^Framing ''/.test(e));
   check(fs.length === 0, `our CSP lets the switcher's iframe load${fs.length ? ": " + fs.join(" | ") : ""}`);
   await page.locator(".mini-apps--corner summary").click();
@@ -82,8 +84,7 @@ try {
 
   // core-js (bundled in CyberChef) probes with a hidden javascript: iframe and
   // falls back cleanly when it is blocked ("Framing ''"); that one is expected.
-  const expected = (e) => /^Framing ''/.test(e) || e.startsWith("[BGChefWorker]") ||
-    /^Framing 'https:\/\/adrianlam\.com\/'.*frame-ancestors/.test(e);
+  const expected = (e) => /^Framing ''/.test(e) || e.startsWith("[BGChefWorker]");
   const csp = errors.filter((e) => /Content Security Policy|Refused to/i.test(e) && !expected(e));
   check(csp.length === 0, `no CSP violations${csp.length ? ": " + csp.join(" | ") : ""}`);
   // CyberChef's background "magic" worker logs its own failed guesses as errors.
