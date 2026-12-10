@@ -1,0 +1,15 @@
+{
+  "name": "Truffle (CyberChef)",
+  "short_name": "Truffle",
+  "description": "CyberChef, the Cyber Swiss Army Knife: encoding, encryption, compression and data analysis in the browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/icon-192.v1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.v1.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.v1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
