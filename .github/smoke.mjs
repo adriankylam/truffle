@@ -106,6 +106,23 @@ try {
   await solo.page.close();
 
   // 5. Narrow window: switcher clear of CyberChef's banner links.
+  // The banner is one row at every width: no link wraps out of sight below
+  // it, the app name is not cut off, and nothing sits under the switcher.
+  for (const width of [1440, 1024, 800, 700, 375]) {
+    const view = await open(BASE, { viewport: { width, height: 800 } });
+    const bad = await view.page.evaluate(() => {
+      const banner = document.getElementById("banner").getBoundingClientRect();
+      const s = document.querySelector(".mini-apps summary").getBoundingClientRect();
+      const want = ["#options", "#support", ".truffle-brand"];
+      return want.filter((sel) => {
+        const r = document.querySelector(sel).getBoundingClientRect();
+        return !r.width || r.top < banner.top - 1 || r.bottom > banner.bottom + 1 || r.right > s.left + 1;
+      });
+    });
+    check(!bad.length, `${width}px: brand, Options and About inside the banner and clear of the switcher${bad.length ? " (" + bad.join(", ") + ")" : ""}`);
+    await view.page.close();
+  }
+
   const narrow = await open(BASE, { viewport: { width: 600, height: 800 } });
   const clear = await narrow.page.evaluate(() => {
     const s = document.querySelector(".mini-apps summary").getBoundingClientRect();

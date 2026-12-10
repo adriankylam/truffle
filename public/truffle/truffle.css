@@ -118,6 +118,13 @@
    (it's also under About / Support), so nothing runs under the switcher. */
 @media (max-width: 860px) { #banner > #notice-wrapper { visibility: hidden; } }
 @media (max-width: 700px) { #banner a[data-target="#download-modal"] { display: none; } }
+/* Phones: Options and About as icons only (their names stay for screen
+   readers), or About / Support runs under the switcher. */
+@media (max-width: 520px) {
+  #banner > .col:last-child a { font-size: 0; }
+  #banner > .col:last-child a .material-icons { font-size: 22px; vertical-align: middle; }
+  #banner > .col:last-child { display: flex; align-items: center; gap: 12px; }
+}
 
 .truffle-brand { line-height: 1; }
 .truffle-brand .mini-brand-name {
