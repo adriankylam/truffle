@@ -8,7 +8,7 @@ CyberChef itself is not forked or edited. Each build downloads GCHQ's official r
 
 - Every CyberChef operation, recipe, keyboard shortcut and URL (`#recipe=…&input=…` links work as on the official site).
 - No site bar, like the other apps: CyberChef's own banner row is the header, with Truffle's icon and name at its left (the shared `.mini-brand`) and the shared app switcher in the top-right corner. The light / dark / system toggle and the `?` shortcuts button sit in the switcher's popover.
-- CyberChef's classic and dark themes recoloured with the shared tokens and blue accent. The shared toggle and CyberChef's own theme menu stay in step; its other themes (Geocities, Solarized) still work from CyberChef's Options.
+- CyberChef's own UI restyled like the other apps: shared colours, font and blue accent in light and dark, plain operation rows, recipe steps as rounded blue-tinted cards, rounded Bake button and search box. The shared toggle and CyberChef's own theme menu stay in step; its other themes (Geocities, Solarized) still work from CyberChef's Options.
 - `?solo` hides the icon and name and the switcher, like the other apps.
 - The CyberChef credit in the `?` dialog and on the app name's tooltip, CyberChef's own Download and About links, its licence and a NOTICE listing what's changed.
 - A strict Content Security Policy (CyberChef's inline scripts allowed by hash, worked out at build time) and no analytics.

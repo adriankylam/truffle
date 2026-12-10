@@ -21,7 +21,9 @@
   --secondary-border-colour: var(--mini-surface-2);
 
   --title-colour: var(--mini-text);
-  --title-background-colour: var(--mini-bg);
+  --title-background-colour: var(--mini-surface);
+  --title-weight: 650;
+  --title-size: 15px;
 
   --banner-font-colour: var(--mini-muted);
   --banner-bg-colour: var(--mini-surface);
@@ -30,10 +32,24 @@
   --category-list-font-colour: var(--mini-accent);
   --loader-outer-colour: var(--mini-accent);
 
-  /* Operations list: the shared blue, tinted onto the surface. */
-  --op-list-operation-font-colour: var(--mini-accent);
-  --op-list-operation-bg-colour: color-mix(in srgb, var(--mini-accent) 10%, var(--mini-surface));
-  --op-list-operation-border-colour: color-mix(in srgb, var(--mini-accent) 28%, var(--mini-surface));
+  /* Operations list: plain rows on the surface, like the other apps' lists. */
+  --op-list-operation-font-colour: var(--mini-text);
+  --op-list-operation-bg-colour: var(--mini-surface);
+  --op-list-operation-border-colour: var(--mini-surface-2);
+
+  /* Recipe steps: cards tinted with the shared blue (CyberChef's are green),
+     the selected one a little stronger. Breakpoints and disabled steps keep
+     CyberChef's red and grey so they still stand out. */
+  --rec-list-operation-font-colour: var(--mini-accent);
+  --rec-list-operation-bg-colour: color-mix(in srgb, var(--mini-accent) 8%, var(--mini-surface));
+  --rec-list-operation-border-colour: color-mix(in srgb, var(--mini-accent) 26%, var(--mini-surface));
+  --selected-operation-font-color: var(--mini-accent);
+  --selected-operation-bg-colour: color-mix(in srgb, var(--mini-accent) 16%, var(--mini-surface));
+  --selected-operation-border-colour: color-mix(in srgb, var(--mini-accent) 40%, var(--mini-surface));
+  --fc-operation-font-colour: var(--mini-accent);
+  --fc-operation-bg-colour: color-mix(in srgb, var(--mini-accent) 12%, var(--mini-surface));
+  --fc-operation-border-colour: color-mix(in srgb, var(--mini-accent) 32%, var(--mini-surface));
+  --arg-label-colour: var(--mini-muted);
 
   /* Operation arguments */
   --arg-font-colour: var(--mini-text);
@@ -115,6 +131,36 @@
 /* Header-less links (?solo): no icon and name (the switcher hides itself). */
 html[data-mini-solo] .truffle-brand { display: none; }
 html[data-mini-solo] #banner > .col:last-child { padding-right: 0 !important; }
+
+/* ---- Shapes: the other apps' rounded cards and buttons ----------------- */
+
+:root.classic #rec-list .operation,
+:root.dark #rec-list .operation {
+  margin: 8px 10px;
+  border: 1px solid var(--rec-list-operation-border-colour);
+  border-radius: var(--mini-radius);
+}
+:root.classic #rec-list .operation.selected,
+:root.dark #rec-list .operation.selected { border-color: var(--selected-operation-border-colour); }
+:root.classic #rec-list .operation .arg,
+:root.dark #rec-list .operation .arg { border-radius: 6px; }
+
+:root.classic #controls .btn,
+:root.dark #controls .btn { border-radius: var(--mini-radius); }
+:root.classic #bake,
+:root.dark #bake { font-weight: 650; letter-spacing: .02em; }
+
+:root.classic #search,
+:root.dark #search {
+  margin: 8px 10px;
+  width: calc(100% - 20px);
+  border: 1px solid var(--mini-line);
+  border-radius: 8px;
+  padding-left: 10px;
+  background-color: var(--mini-bg);
+}
+:root.classic #categories .panel-heading,
+:root.dark #categories .panel-heading { font-weight: 600; }
 
 /* CyberChef's focus rings use a light green fill meant for its own banner. */
 :root.classic #banner a:focus,
