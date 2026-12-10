@@ -67,45 +67,40 @@
   --input-highlight-colour: var(--mini-accent);
 }
 
-/* ---- Layout: make room for the site bar ------------------------------- */
+/* ---- Header: CyberChef's banner row is the app header ----------------- */
 
-/* CyberChef fills the window from the top. Start it under the shared bar
-   (which is 0px tall on narrow screens and on ?solo links). */
-:root { --truffle-bar-h: calc(var(--mini-bar-h) + env(safe-area-inset-top, 0px)); }
-#content-wrapper {
-  top: var(--truffle-bar-h);
-  height: auto;
-  bottom: 0;
+/* There is no site bar (as in the other apps). CyberChef's own banner row
+   becomes the header: a little taller, with the app icon and name at its
+   left (.mini-brand from the shared stylesheet) and room at its right for
+   the shared app switcher, fixed in the top-right corner. */
+:root { --truffle-head-h: 40px; }
+#banner {
+  height: var(--truffle-head-h);
+  line-height: var(--truffle-head-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: content-box;
 }
+#workspace-wrapper { top: calc(var(--truffle-head-h) + 1px + env(safe-area-inset-top, 0px)); }
+#banner > .col:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+#banner > .col:last-child { padding-right: calc(52px + env(safe-area-inset-right, 0px)) !important; }
 
-/* The bar sits above CyberChef's layers but under its modals and the loader. */
-.mini-bar {
-  position: relative;
-  z-index: 2;
+.truffle-brand { line-height: 1; }
+.truffle-brand .mini-brand-name {
+  color: var(--mini-text);
+  font: 650 16px/1 var(--mini-font);
+  letter-spacing: -.01em;
 }
+#banner a.truffle-brand,
+#banner a.truffle-brand:hover { color: var(--mini-text); text-decoration: none; }
 
-/* "powered by CyberChef" credit next to the app name. */
-.truffle-credit {
-  color: var(--mini-muted);
-  font-weight: 400;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.truffle-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.truffle-credit a:hover { color: var(--mini-text); }
-@media (max-width: 760px) {
-  .truffle-credit { display: none; }
-}
-
-/* Where the bar is hidden, the corner app switcher sits over CyberChef's
-   banner: keep its Options and About links clear of it. */
-@media (max-width: 640px) {
-  #banner > .col:last-child { padding-right: calc(48px + env(safe-area-inset-right, 0px)) !important; }
-}
-
-/* Header-less links (?solo): no bar and no switcher. */
-html[data-mini-solo] { --truffle-bar-h: 0px; }
-html[data-mini-solo] .mini-bar { display: none; }
+/* Header-less links (?solo): no icon and name (the switcher hides itself). */
+html[data-mini-solo] .truffle-brand { display: none; }
+html[data-mini-solo] #banner > .col:last-child { padding-right: 0 !important; }
 
 /* CyberChef's focus rings use a light green fill meant for its own banner. */
 :root.classic #banner a:focus,

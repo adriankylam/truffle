@@ -115,7 +115,7 @@ const help = {
       ["Ctrl+Alt+C", "Clear the recipe"],
     ]],
   ],
-  credits: `CyberChef ${up.version} by GCHQ (Crown Copyright), Apache License 2.0. The official release, unchanged; licence and notice at /NOTICE.txt. All of CyberChef's shortcuts are under About / Support, Keybindings.`,
+  credits: `Truffle is powered by CyberChef ${up.version} by GCHQ (Crown Copyright), Apache License 2.0. The official release, unchanged; licence and notice at /NOTICE.txt. All of CyberChef's shortcuts are under About / Support, Keybindings.`,
 };
 const vars = {
   APP_NAME,
@@ -135,6 +135,7 @@ function block(name) {
 }
 const head = block("head");
 const body = block("body");
+const brand = block("brand");
 const miniJs = (head.match(/shared\/(mini\.\d+\.\d+\.\d+\.js)/) || [])[1];
 if (!miniJs || !existsSync(join(PUB, "shared", miniJs))) throw new Error("head block must load a shared/mini.X.Y.Z.js that exists in public/shared/");
 
@@ -145,6 +146,9 @@ page = page.replace(iconLink[0], "");
 page = page.replace(/<title>CyberChef<\/title>/, `<title>${APP_NAME}: CyberChef ${up.version}</title>`);
 page = insertAt(page, "</head>", head, "before");
 page = insertAt(page, "<body>", body, "after");
+// The app icon and name, like the other apps' headers, at the left of
+// CyberChef's banner row (which keeps its Download link after it).
+page = insertAt(page, "<div id=banner class=row><div class=col style=text-align:left;padding-left:10px>", brand, "after");
 // The "Download CyberChef" dialog links to a zip next to the page; point it at
 // the official release instead (we don't host the zip).
 page = page.split(`href=${up.asset}`).join(`href="${up.url}"`);
