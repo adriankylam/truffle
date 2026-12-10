@@ -1,0 +1,119 @@
+/* Truffle (truffle.adrianlam.com): fits CyberChef into the shared adrianlam.com
+ * look without changing CyberChef's own files.
+ *
+ * Loaded after CyberChef's main.css. CyberChef's themes are CSS variables on
+ * :root.<theme>, so the classic (light) and dark themes are pointed at the
+ * shared colour tokens from https://adrianlam.com/shared/1/mini.css. Those
+ * tokens follow the bar's light / dark / system toggle, and truffle.js picks
+ * classic or dark to match. CyberChef's own recipe colours (green recipe
+ * steps, breakpoints, highlights) and its other themes are left as they are.
+ */
+
+:root.classic,
+:root.dark {
+  --primary-font-family: var(--mini-font);
+  --primary-font-colour: var(--mini-text);
+  --subtext-font-colour: var(--mini-muted);
+
+  --primary-background-colour: var(--mini-surface);
+  --secondary-background-colour: var(--mini-bg);
+  --primary-border-colour: var(--mini-line);
+  --secondary-border-colour: var(--mini-surface-2);
+
+  --title-colour: var(--mini-text);
+  --title-background-colour: var(--mini-bg);
+
+  --banner-font-colour: var(--mini-muted);
+  --banner-bg-colour: var(--mini-surface);
+  --banner-url-colour: var(--mini-accent);
+
+  --category-list-font-colour: var(--mini-accent);
+  --loader-outer-colour: var(--mini-accent);
+
+  /* Operations list: the shared blue, tinted onto the surface. */
+  --op-list-operation-font-colour: var(--mini-accent);
+  --op-list-operation-bg-colour: color-mix(in srgb, var(--mini-accent) 10%, var(--mini-surface));
+  --op-list-operation-border-colour: color-mix(in srgb, var(--mini-accent) 28%, var(--mini-surface));
+
+  /* Operation arguments */
+  --arg-font-colour: var(--mini-text);
+  --arg-background: var(--mini-surface);
+  --arg-border-colour: var(--mini-line);
+  --arg-disabled-background: var(--mini-surface-2);
+
+  /* Buttons: plain ones on the surface, Bake! in the shared accent. */
+  --btn-default-font-colour: var(--mini-text);
+  --btn-default-bg-colour: var(--mini-surface);
+  --btn-default-border-colour: var(--mini-line);
+  --btn-default-hover-font-colour: var(--mini-text);
+  --btn-default-hover-bg-colour: var(--mini-surface-2);
+  --btn-default-hover-border-colour: var(--mini-muted);
+
+  --btn-success-font-colour: var(--mini-accent-text);
+  --btn-success-bg-colour: var(--mini-accent);
+  --btn-success-border-colour: var(--mini-accent);
+  --btn-success-hover-font-colour: var(--mini-accent-text);
+  --btn-success-hover-bg-colour: var(--mini-accent-hover);
+  --btn-success-hover-border-colour: var(--mini-accent-hover);
+
+  /* Scrollbars, popovers, inputs */
+  --scrollbar-track: var(--mini-bg);
+  --scrollbar-thumb: var(--mini-line);
+  --scrollbar-hover: var(--mini-muted);
+  --popover-background: var(--mini-surface);
+  --popover-border-colour: var(--mini-line);
+  --table-border-colour: var(--mini-line);
+  --drop-file-border-colour: var(--mini-accent);
+  --input-highlight-colour: var(--mini-accent);
+}
+
+/* ---- Layout: make room for the site bar ------------------------------- */
+
+/* CyberChef fills the window from the top. Start it under the shared bar
+   (which is 0px tall on narrow screens and on ?solo links). */
+:root { --truffle-bar-h: calc(var(--mini-bar-h) + env(safe-area-inset-top, 0px)); }
+#content-wrapper {
+  top: var(--truffle-bar-h);
+  height: auto;
+  bottom: 0;
+}
+
+/* The bar sits above CyberChef's layers but under its modals and the loader. */
+.mini-bar {
+  position: relative;
+  z-index: 2;
+}
+
+/* "powered by CyberChef" credit next to the app name. */
+.truffle-credit {
+  color: var(--mini-muted);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.truffle-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.truffle-credit a:hover { color: var(--mini-text); }
+@media (max-width: 760px) {
+  .truffle-credit { display: none; }
+}
+
+/* Where the bar is hidden, the corner app switcher sits over CyberChef's
+   banner: keep its Options and About links clear of it. */
+@media (max-width: 640px) {
+  #banner > .col:last-child { padding-right: calc(48px + env(safe-area-inset-right, 0px)) !important; }
+}
+
+/* Header-less links (?solo): no bar and no switcher. */
+html[data-mini-solo] { --truffle-bar-h: 0px; }
+html[data-mini-solo] .mini-bar { display: none; }
+
+/* CyberChef's focus rings use a light green fill meant for its own banner. */
+:root.classic #banner a:focus,
+:root.dark #banner a:focus,
+:root.classic #banner .col a:focus,
+:root.dark #banner .col a:focus {
+  background-color: transparent;
+  border: 0;
+  outline: 2px solid var(--mini-accent);
+  outline-offset: 1px;
+}
