@@ -81,13 +81,27 @@
   box-sizing: content-box;
 }
 #workspace-wrapper { top: calc(var(--truffle-head-h) + 1px + env(safe-area-inset-top, 0px)); }
+/* One row at every width: the brand and Download link on the left, Options
+   and About on the right, CyberChef's notice in the middle taking what's left
+   (Bootstrap would otherwise wrap the columns and push the brand down). */
+#banner { flex-wrap: nowrap; overflow: hidden; }
+#banner > div {
+  height: var(--truffle-head-h);
+  white-space: nowrap;
+}
+#banner > .col { flex: 0 0 auto; width: auto; max-width: none; }
+#banner > #notice-wrapper { flex: 1 1 0; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; }
 #banner > .col:first-child {
   display: flex;
   align-items: center;
   gap: 16px;
-  white-space: nowrap;
 }
 #banner > .col:last-child { padding-right: calc(52px + env(safe-area-inset-right, 0px)) !important; }
+
+/* Narrower windows: drop CyberChef's notice line, then the Download link
+   (it's also under About / Support), so nothing runs under the switcher. */
+@media (max-width: 860px) { #banner > #notice-wrapper { visibility: hidden; } }
+@media (max-width: 700px) { #banner a[data-target="#download-modal"] { display: none; } }
 
 .truffle-brand { line-height: 1; }
 .truffle-brand .mini-brand-name {

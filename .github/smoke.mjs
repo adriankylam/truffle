@@ -112,6 +112,8 @@ try {
     return [...document.querySelectorAll("#banner a")].filter((a) => a.offsetParent).every((a) => a.getBoundingClientRect().right <= s.left + 1);
   });
   check(clear, "narrow: banner links clear of the switcher");
+  const rows = await narrow.page.evaluate(() => [...document.querySelectorAll("#banner > div")].every((d) => d.getBoundingClientRect().height === 40));
+  check(rows, "narrow: the banner stays one 40px row");
   if (process.env.SHOTS) await narrow.page.screenshot({ path: `${process.env.SHOTS}/narrow.png` });
   await narrow.page.close();
 } finally {
