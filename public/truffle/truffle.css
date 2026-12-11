@@ -97,7 +97,7 @@
   box-sizing: content-box;
 }
 #workspace-wrapper { top: calc(var(--truffle-head-h) + 1px + env(safe-area-inset-top, 0px)); }
-/* One row at every width: the brand and Download link on the left, Options
+/* One row at every width: the brand on the left, Options
    and About on the right, CyberChef's notice in the middle taking what's left
    (Bootstrap would otherwise wrap the columns and push the brand down). */
 #banner { flex-wrap: nowrap; overflow: hidden; }
@@ -114,10 +114,14 @@
 }
 #banner > .col:last-child { padding-right: calc(52px + env(safe-area-inset-right, 0px)) !important; }
 
-/* Narrower windows: drop CyberChef's notice line, then the Download link
-   (it's also under About / Support), so nothing runs under the switcher. */
+/* CyberChef's "Download CyberChef" link is hidden (Adrian's choice). Only
+   hidden, not removed, so a CyberChef update can't break on it; if CyberChef
+   ever renames it, the link simply shows again. */
+#banner a[data-target="#download-modal"] { display: none; }
+
+/* Narrower windows: drop CyberChef's notice line so nothing runs under the
+   switcher. */
 @media (max-width: 860px) { #banner > #notice-wrapper { visibility: hidden; } }
-@media (max-width: 700px) { #banner a[data-target="#download-modal"] { display: none; } }
 /* Phones: Options and About as icons only (their names stay for screen
    readers), or About / Support runs under the switcher. */
 @media (max-width: 520px) {

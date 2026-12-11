@@ -20,7 +20,8 @@ Changes made to CyberChef's files (Apache License 2.0, section 4(b)):
   a web app manifest and two stylesheet/script files (/truffle/) that adjust
   CyberChef's colours to match the rest of adrianlam.com and make its banner
   row the app header. CyberChef's favicon link was replaced, its page title changed, and the
-  "Download CyberChef" link points at the official release zip.
+  "Download CyberChef" link points at the official release zip (and is hidden
+  by /truffle/ CSS).
 
   No other CyberChef file is changed. The precompressed .br and .gz copies in
   the release are not served (Cloudflare compresses responses itself).
