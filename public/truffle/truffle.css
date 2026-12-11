@@ -89,7 +89,12 @@
    becomes the header: a little taller, with the app icon and name at its
    left (.mini-brand from the shared stylesheet) and room at its right for
    the shared app switcher, fixed in the top-right corner. */
-:root { --truffle-head-h: 40px; }
+:root {
+  --truffle-head-h: 40px;
+  /* The app switcher (shared stylesheet) sits on the same centre line as
+     the Truffle icon, which is centred in the banner row. */
+  --app-icon-mid: calc(env(safe-area-inset-top, 0px) + var(--truffle-head-h) / 2);
+}
 #banner {
   height: var(--truffle-head-h);
   line-height: var(--truffle-head-h);
