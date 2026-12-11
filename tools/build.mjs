@@ -115,7 +115,7 @@ const help = {
       ["Ctrl+Alt+C", "Clear the recipe"],
     ]],
   ],
-  credits: `Truffle is powered by CyberChef ${up.version} by GCHQ (Crown Copyright), Apache License 2.0. The official release, unchanged; licence and notice at /NOTICE.txt. All of CyberChef's shortcuts are under About / Support, Keybindings.`,
+  credits: `Truffle is powered by CyberChef ${up.version} by GCHQ (Crown Copyright), Apache License 2.0. The official release, unchanged; licence and notice at /NOTICE.txt. CyberChef's own shortcuts use Ctrl+Alt (Ctrl+Option on a Mac).`,
 };
 const vars = {
   APP_NAME,
