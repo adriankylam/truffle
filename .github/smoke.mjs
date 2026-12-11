@@ -77,11 +77,24 @@ try {
   // 3. Theme toggle drives CyberChef's theme.
   await page.evaluate(() => MiniTheme.set("dark"));
   check(await page.evaluate(() => document.documentElement.classList.contains("dark")), "dark toggle -> CyberChef dark theme");
-  const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary-background-colour").trim());
-  check(bg === "#1a1e25", `dark CyberChef background is the shared surface (${bg})`);
+  // The page, header and panes use the shared page background (--mini-bg),
+  // like every other app, whatever CyberChef's own theme CSS says.
+  const pageBg = () => page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement("div"));
+    probe.style.background = "var(--mini-bg)";
+    const want = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    const paint = (s) => { for (let e = document.querySelector(s); e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c !== "rgba(0, 0, 0, 0)") return c; } return "none"; };
+    const bad = ["body", "#banner", "#operations", "#recipe", "#input-text", "#output-text", ".op-list li"].filter((s) => paint(s) !== want);
+    return { want, bad };
+  });
+  let bgs = await pageBg();
+  check(!bgs.bad.length, `dark: page, header and panes on --mini-bg ${bgs.want}${bgs.bad.length ? " (not: " + bgs.bad.join(", ") + ")" : ""}`);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/dark.png` });
   await page.evaluate(() => MiniTheme.set("light"));
   check(await page.evaluate(() => document.documentElement.classList.contains("classic")), "light toggle -> CyberChef classic theme");
+  bgs = await pageBg();
+  check(!bgs.bad.length, `light: page, header and panes on --mini-bg ${bgs.want}${bgs.bad.length ? " (not: " + bgs.bad.join(", ") + ")" : ""}`);
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("options")).theme) === "classic", "CyberChef's saved theme follows");
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/light.png` });
 
