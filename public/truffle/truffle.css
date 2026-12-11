@@ -86,15 +86,12 @@
 /* ---- Header: CyberChef's banner row is the app header ----------------- */
 
 /* There is no site bar (as in the other apps). CyberChef's own banner row
-   becomes the header: a little taller, with the app icon and name at its
-   left (.mini-brand from the shared stylesheet) and room at its right for
-   the shared app switcher, fixed in the top-right corner. */
-:root {
-  --truffle-head-h: 40px;
-  /* The app switcher (shared stylesheet) sits on the same centre line as
-     the Truffle icon, which is centred in the banner row. */
-  --app-icon-mid: calc(env(safe-area-inset-top, 0px) + var(--truffle-head-h) / 2);
-}
+   becomes the header, following the standard every app shares (.mini-head
+   in the shared stylesheet): a 56px row with the app icon and name at its
+   left, a line under it, and room at its right for the shared app switcher,
+   fixed in the top-right corner. The icon is centred in the row, so the
+   switcher lines up with it without setting --app-icon-mid. */
+:root { --truffle-head-h: 56px; }
 #banner {
   height: var(--truffle-head-h);
   line-height: var(--truffle-head-h);
@@ -116,6 +113,10 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  padding-left: calc(20px + env(safe-area-inset-left, 0px)) !important;
+}
+@media (max-width: 640px) {
+  #banner > .col:first-child { padding-left: calc(12px + env(safe-area-inset-left, 0px)) !important; }
 }
 #banner > .col:last-child { padding-right: calc(52px + env(safe-area-inset-right, 0px)) !important; }
 
@@ -134,12 +135,8 @@
   #banner > .col:last-child { display: flex; align-items: center; gap: 12px; }
 }
 
+/* The name's size and weight come from the shared stylesheet, as in every app. */
 .truffle-brand { line-height: 1; }
-.truffle-brand .mini-brand-name {
-  color: var(--mini-text);
-  font: 650 16px/1 var(--mini-font);
-  letter-spacing: -.01em;
-}
 #banner a.truffle-brand,
 #banner a.truffle-brand:hover { color: var(--mini-text); text-decoration: none; }
 
