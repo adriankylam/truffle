@@ -15,26 +15,29 @@
   --primary-font-colour: var(--mini-text);
   --subtext-font-colour: var(--mini-muted);
 
-  --primary-background-colour: var(--mini-surface);
-  --secondary-background-colour: var(--mini-bg);
+  /* The page, panes and header sit on the shared page background, as in
+     every other app (Kibble, Latchkey, Tricks): --mini-bg, not the white
+     card surface. Category headings and the Bake bar are one step off it. */
+  --primary-background-colour: var(--mini-bg);
+  --secondary-background-colour: var(--mini-surface-2);
   --primary-border-colour: var(--mini-line);
   --secondary-border-colour: var(--mini-surface-2);
 
   --title-colour: var(--mini-text);
-  --title-background-colour: var(--mini-surface);
+  --title-background-colour: var(--mini-bg);
   --title-weight: 650;
   --title-size: 15px;
 
   --banner-font-colour: var(--mini-muted);
-  --banner-bg-colour: var(--mini-surface);
+  --banner-bg-colour: var(--mini-bg);
   --banner-url-colour: var(--mini-accent);
 
   --category-list-font-colour: var(--mini-accent);
   --loader-outer-colour: var(--mini-accent);
 
-  /* Operations list: plain rows on the surface, like the other apps' lists. */
+  /* Operations list: plain rows on the page background. */
   --op-list-operation-font-colour: var(--mini-text);
-  --op-list-operation-bg-colour: var(--mini-surface);
+  --op-list-operation-bg-colour: var(--mini-bg);
   --op-list-operation-border-colour: var(--mini-surface-2);
 
   /* Recipe steps: cards tinted with the shared blue (CyberChef's are green),
@@ -169,7 +172,7 @@ html[data-mini-solo] #banner > .col:last-child { padding-right: 0 !important; }
   border: 1px solid var(--mini-line);
   border-radius: 8px;
   padding-left: 10px;
-  background-color: var(--mini-bg);
+  background-color: var(--mini-surface);
 }
 :root.classic #categories .panel-heading,
 :root.dark #categories .panel-heading { font-weight: 600; }
@@ -184,3 +187,13 @@ html[data-mini-solo] #banner > .col:last-child { padding-right: 0 !important; }
   outline: 2px solid var(--mini-accent);
   outline-offset: 1px;
 }
+
+/* Drop-downs are fields, so they stay on the card surface like the other
+   inputs (CyberChef paints them with the page background). Dialogs and
+   menus are cards, on the surface as in the other apps. */
+:root.classic select.form-control,
+:root.dark select.form-control { background-color: var(--arg-background) !important; }
+:root.classic .modal-content,
+:root.dark .modal-content,
+:root.classic .dropdown-menu,
+:root.dark .dropdown-menu { background-color: var(--mini-surface); }
