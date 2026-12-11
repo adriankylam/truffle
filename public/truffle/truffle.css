@@ -114,16 +114,15 @@
 }
 #banner > .col:last-child { padding-right: calc(52px + env(safe-area-inset-right, 0px)) !important; }
 
-/* CyberChef's "Download CyberChef" link is hidden (Adrian's choice). Only
-   hidden, not removed, so a CyberChef update can't break on it; if CyberChef
-   ever renames it, the link simply shows again. */
-#banner a[data-target="#download-modal"] { display: none; }
-
-/* Narrower windows: drop CyberChef's notice line so nothing runs under the
-   switcher. */
-@media (max-width: 860px) { #banner > #notice-wrapper { visibility: hidden; } }
-/* Phones: Options and About as icons only (their names stay for screen
-   readers), or About / Support runs under the switcher. */
+/* CyberChef's "Download CyberChef" and "About / Support" links and its
+   "Last build" notice are hidden (Adrian's choice), leaving the brand and
+   Options. Only hidden, not removed, so a CyberChef update can't break on
+   them; if CyberChef ever renames one, it simply shows again. The CyberChef
+   credit and licence stay in the ? dialog, the name's tooltip and NOTICE.txt. */
+#banner a[data-target="#download-modal"],
+#banner #support { display: none; }
+#banner > #notice-wrapper { visibility: hidden; }
+/* Phones: Options as an icon only (its name stays for screen readers). */
 @media (max-width: 520px) {
   #banner > .col:last-child a { font-size: 0; }
   #banner > .col:last-child a .material-icons { font-size: 22px; vertical-align: middle; }

@@ -113,13 +113,20 @@ try {
     const bad = await view.page.evaluate(() => {
       const banner = document.getElementById("banner").getBoundingClientRect();
       const s = document.querySelector(".mini-apps summary").getBoundingClientRect();
-      const want = ["#options", "#support", ".truffle-brand"];
+      const want = ["#options", ".truffle-brand"];
       return want.filter((sel) => {
         const r = document.querySelector(sel).getBoundingClientRect();
         return !r.width || r.top < banner.top - 1 || r.bottom > banner.bottom + 1 || r.right > s.left + 1;
       });
     });
-    check(!bad.length, `${width}px: brand, Options and About inside the banner and clear of the switcher${bad.length ? " (" + bad.join(", ") + ")" : ""}`);
+    check(!bad.length, `${width}px: brand and Options inside the banner and clear of the switcher${bad.length ? " (" + bad.join(", ") + ")" : ""}`);
+    if (width === 1440) {
+      const hidden = await view.page.evaluate(() => [
+        document.querySelector('#banner a[data-target="#download-modal"]'),
+        document.getElementById("support"),
+      ].every((e) => !e.offsetParent) && getComputedStyle(document.getElementById("notice-wrapper")).visibility === "hidden");
+      check(hidden, "Download, About / Support and the Last build notice are hidden");
+    }
     await view.page.close();
   }
 
